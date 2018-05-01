@@ -29,7 +29,7 @@ for UI description:
 * https://statecharts.github.io/
 
 FSM is flat mathematical model of computation. It consists of states and transitions. All states are on the same level. 
-![Finite state machine for light bulb](/fsm.svg)
+![Finite state machine for light bulb](/lightbulb.png)
 
 FSMs works great on small models, but suffers from combinatorial explosion with addition of new states. Simply, there are 
 too many arrows between states.
