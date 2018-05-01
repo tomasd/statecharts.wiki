@@ -3,7 +3,7 @@
 Re-frame event register is global and flat. All registered events are accessible in all possible screens and application
 states. It's hard to tell when event can be triggered by only seeying event handler's code.
 
-### Partial Solution 1: Modules
+## Partial Solution 1: Modules
 
 Let's use clojure(script) modules to group functionality instead of having all handlers in one ```events.cljs``` module. 
 The problem is not solved, but by having much smaller modules, you can easier reason about them.
@@ -12,7 +12,7 @@ The problem is not solved, but by having much smaller modules, you can easier re
 
 You can still trigger any event in any application state.
 
-### Solution 2: Statecharts
+## Solution 2: Statecharts
 
 Move event handlers as transitions into statecharts. Application can be only in one distinct defined state. This state can consist
 of several hierarchical or parallel substates.

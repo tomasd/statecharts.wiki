@@ -42,11 +42,11 @@ hierarchically composed of another states.
 # Problems with Re-frame/Redux/Vuex
 
 * [[Global events]]
-* [Initialization](problems/initialization.md)
-* [Cleanup](problems/cleanup.md)
-* [Reinitialization](problems/reainitialization.md)
-* [Handler polymorphism](problems/polymorphism.md)
-* [Composition and reuse](problems/composition.md)
+* [[Initialization]]
+* TBD: [[Cleanup]]
+* TBD: [[Reinitialization]]
+* TBD: [[Handler polymorphism]]
+* TBD: [[Composition and reuse]]
 
 # Statecharts library
 
