@@ -28,7 +28,7 @@ for UI description:
 * https://github.com/davidkpiano/xstate
 * https://statecharts.github.io/
 
-FSM is flat mathematical model of computation. It consists of states and transitions. All states are on the same level. 
+FSM is flat mathematical model of computation. It consists of states and transitions. All states are on the same level.
 ![Finite state machine for light bulb](lightbulb.png)
 
 FSMs works great on small models, but suffers from combinatorial explosion with addition of new states. Simply, there are 
