@@ -41,7 +41,7 @@ hierarchically composed of another states.
 
 # Problems with Re-frame/Redux/Vuex
 
-* [Global event handlers](problems/global_handlers.md)
+* [Global event handlers](global_handlers.md)
 * [Initialization](problems/initialization.md)
 * [Cleanup](problems/cleanup.md)
 * [Reinitialization](problems/reainitialization.md)
