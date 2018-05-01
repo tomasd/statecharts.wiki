@@ -37,7 +37,7 @@ too many arrows between states.
 This is the place where statecharts comes to the rescue. Statecharts are finite state machines, where each state can be 
 hierarchically composed of another states.
 
-![CD player](cd_player.svg)
+![CD player](cd_player.png)
 
 # Problems with Re-frame/Redux/Vuex
 
