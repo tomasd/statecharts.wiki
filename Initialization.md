@@ -9,7 +9,13 @@ This can be screen with list of users which can be either just displayed or filt
 
 When page is accessed, URL (html history) should be edited to reflect current filter.
 
-## Solution 1: Middleware
+## Solution 1: React lifecycle
+
+You can trigger initialization events from React lifecycle method componentDidMount.
+
+TODO: Add pros/cons
+
+## Solution 2: Middleware
 
 Just put re-frame middleware into each event handler registration which will change URL according to the filter.
 
@@ -33,12 +39,12 @@ This is clean solution unless, someone needs to 3rd event `:filter-by-user-role`
 ```
 
 As usual, programmer have forgotten to add middleware as this is event which changes screens. Fix is easy, but someone have
-to take care.
+to take care of.
 
-But what about the situation if user is already on the page and just want to adjust the filter with date/user-role without 
-resetting the filter? Some `if` here and there and problem is solved. But does it scale? Who knows...
+But what about the situation if user is already on the page and you just want to adjust the filter with date/user-role 
+without resetting the filter? Some `if` here and there and problem is solved. But does it scale? Who knows...
 
-## Solution 2: Statecharts
+## Solution 3: Statecharts
 
 We can user initial transient state `Reset filter` for resetting the filter, if user enters the page with `goto-page` event.
 
