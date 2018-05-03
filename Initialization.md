@@ -65,9 +65,13 @@ Let's have a page with tabs on it, which adjusts url by appending end segment:
       [:li [tab "/user/settings" "Settings"]]]])
 ```
 
-Now uppon time refresh by `[:current-time]` subscription in `user-page`, `component-did-update` is called which means 
-that it overwrites current url. 
+If user clicks on "Settings" tab, url is changed to `/user/settings`. 
 
+But we can see also deref on `[:current-time]` subscription in `user-page`, which means `component-did-update`
+will be called on `user-page`. 
+That means URL will change back to `/user`.
+
+This is hypotetical case, but the lessons learned is that 
 React components with side effects in lifecycle methods does not compose well.
 
 ## Solution 2: Middleware
