@@ -20,11 +20,11 @@ In React 16, you can use just one method getDerivedStateFromProps.
     (reagent/create-class 
     {:component-did-mount 
     (fn []
-      (re-frame/dispatch [:set-url "/users"]) )
+      (re-frame/dispatch [:set-users-url]) )
      
      :component-did-update
      (fn []
-        (re-frame/dispatch [:set-url "/users"]) )
+        (re-frame/dispatch [:set-users-url]) )
             
      :reagent-render 
      ....
@@ -33,43 +33,43 @@ In React 16, you can use just one method getDerivedStateFromProps.
 
 Looks ok, but we now users page is not pure React component, which has also some drawbacks. 
 
-Let's have a page with tabs on it, which adjusts url by appending end segment:
+Let's have a hypotetical page with tabs on it, which adjusts url by appending end segment:
 
 ```clojure
 (defn user-page []
     (reagent/create-class
     {:component-did-mount 
      (fn []
-       (re-frame/dispatch [:set-url "/users"]) )
+       (re-frame/dispatch [:set-user-url]) )
       
      :component-did-update
      (fn []
-       (re-frame/dispatch [:set-url "/users"]) )
+       (re-frame/dispatch [:set-user-url]) )
      :reagent-render
      (fn []
        [:div [first-name @(re-frame/subscribe [:current-user])]
          [:div "Current time" @(re-frame/subscribe [:current-time])]
          [user-detail-tabs]])}))
      
-(defn tab [url label] 
+(defn tab [current-tab label] 
     (reagent/create-class
     {:component-did-mount 
      (fn [this]
-       (re-frame/dispatch [:set-url url]))
+       (re-frame/dispatch [:set-user-tab-url current-tab]))
      :reagent-render
       ...}))     
      
 (defn user-detail-tabs []
     [:ul
-      [:li [tab "/user/detail" "Detail"]
-      [:li [tab "/user/settings" "Settings"]]]])
+      [:li [tab :detail "Detail"]
+      [:li [tab :settings "Settings"]]]])
 ```
 
-If user clicks on "Settings" tab, url is changed to `/user/settings`. 
+If user clicks on "Settings" tab, url is changed by event `[:set-user-tab-url :settings]`. 
 
 But we can see also deref on `[:current-time]` subscription in `user-page`, which means `component-did-update`
 will be called on `user-page`. 
-That means URL will change back to `/user`.
+That means URL will change back by event `[:set-user-url]`.
 
 This is hypotetical case, but the lessons learned is that 
 React components with side effects in lifecycle methods does not compose well.
