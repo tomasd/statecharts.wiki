@@ -11,9 +11,64 @@ When page is accessed, URL (html history) should be edited to reflect current fi
 
 ## Solution 1: React lifecycle
 
-You can trigger initialization events from React lifecycle method componentDidMount.
+You can trigger initialization events from React lifecycle methods componentDidMount/componentDidUpdate.
 
-TODO: Add pros/cons
+In React 16, you can use just one method getDerivedStateFromProps.
+
+```clojure
+(defn users-page []
+    (reagent/create-class 
+    {:component-did-mount 
+    (fn []
+      (re-frame/dispatch [:set-url "/users"]) )
+     
+     :component-did-update
+     (fn []
+        (re-frame/dispatch [:set-url "/users"]) )
+            
+     :reagent-render 
+     ....
+    }))
+```
+
+Looks ok, but we now users page is not pure React component, which has also some drawbacks. 
+
+Let's have a page with tabs on it, which adjusts url by appending end segment:
+
+```clojure
+(defn user-page []
+    (reagent/create-class
+    {:component-did-mount 
+     (fn []
+       (re-frame/dispatch [:set-url "/users"]) )
+      
+      :component-did-update
+      (fn []
+         (re-frame/dispatch [:set-url "/users"]) )
+    :reagent-render
+    (fn []
+    [:div [first-name @(re-frame/subscribe [:current-user])]
+          [:div "Current time" @(re-frame/subscribe [:current-time])]
+          [user-detail-tabs]])}))
+     
+(defn tab [url label] 
+    (reagent/create-class
+    {:component-did-mount 
+    (fn [this]
+      (re-frame/dispatch [:set-url url]))
+      :reagent-render
+      ...}))     
+     
+(defn user-detail-tabs []
+    [:ul
+      [:li [tab "/user/detail" "Detail"]
+      [:li [tab "/user/settings" "Settings"]]]])
+```
+
+Now uppon time refresh by `[:current-time]` subscription in `user-page`, `component-did-update` is called which means 
+that it overwrites current url. 
+
+React components with side effects in lifecycle methods does not compose well.
 
 ## Solution 2: Middleware
 
