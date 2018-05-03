@@ -43,7 +43,7 @@ hierarchically composed of another states.
 
 * [[Global events]]
 * [[Initialization]]
-* TBD: [[Cleanup]]
+* [[Cleanup]]
 * TBD: [[Reinitialization]]
 * TBD: [[Handler polymorphism]]
 * TBD: [[Composition and reuse]]
