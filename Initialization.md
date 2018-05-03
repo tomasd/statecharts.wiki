@@ -42,21 +42,21 @@ Let's have a page with tabs on it, which adjusts url by appending end segment:
      (fn []
        (re-frame/dispatch [:set-url "/users"]) )
       
-      :component-did-update
-      (fn []
-         (re-frame/dispatch [:set-url "/users"]) )
-    :reagent-render
-    (fn []
-    [:div [first-name @(re-frame/subscribe [:current-user])]
-          [:div "Current time" @(re-frame/subscribe [:current-time])]
-          [user-detail-tabs]])}))
+     :component-did-update
+     (fn []
+       (re-frame/dispatch [:set-url "/users"]) )
+     :reagent-render
+     (fn []
+       [:div [first-name @(re-frame/subscribe [:current-user])]
+         [:div "Current time" @(re-frame/subscribe [:current-time])]
+         [user-detail-tabs]])}))
      
 (defn tab [url label] 
     (reagent/create-class
     {:component-did-mount 
-    (fn [this]
-      (re-frame/dispatch [:set-url url]))
-      :reagent-render
+     (fn [this]
+       (re-frame/dispatch [:set-url url]))
+     :reagent-render
       ...}))     
      
 (defn user-detail-tabs []
