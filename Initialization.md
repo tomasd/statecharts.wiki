@@ -105,13 +105,18 @@ without resetting the filter? Some `if` here and there and problem is solved. Bu
 
 ## Solution 3: Statecharts
 
-We can user initial transient state `Reset filter` for resetting the filter, if user enters the page with `goto-page` event.
+We can use initial transient state `Reset filter` for resetting the filter, if user enters the `Users page` byt 
+`[:goto-page :users-page]` event.
 
 ![Page initialization with statecharts](problems/page_initialization.png)
 
 If either `filter-by-date` or `filter-by-role` is triggered, then `Reset filter` state is skipped and `Loading` state 
-is the first state entered. Initial state is not entered implicitly if other state is defined explicitly uppon entering 
-the state.
+is the first state entered. Initial state (in this case `Reset filter`) is not entered implicitly if other state is 
+defined explicitly as a target of the transition.
 
 As user is now in `Users page` state, events defined inside this state have precedence over events defined 
-outside (they shadow them). We can use this shadowing for redefining the event behavior without reseting the filter.
+outside (they shadow them). We can use this shadowing for redefining the event behavior without reseting the filter 
+(e.g. `filter-by-date` from within `Users page` is used instead of the one from `Current page`).
+
+As you can see `Loading` state has additional callback set for enter phase. Everytime `Loading` state is entered, 
+`load users` procedure is called (in re-frame it's usually fx call). 

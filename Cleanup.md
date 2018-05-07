@@ -19,4 +19,13 @@ Middleware solution was straightforward for [[Initialization]], because we have 
 This is not the case for cleanup. For cleanup we need to attach cleanup middleware to all other event handlers,
 possibly the ones which does not exist yet.
 
-Solution can be 
+Solution can be to have 1 middleware shared globally among all event handlers and process the cleanup appropriately.
+
+
+## Solution 3: Statecharts
+
+Cleanup in statecharts is trivial. Just register exit callback for the stamachine.
+
+![Exit handler](problems/cleanup.png)
+
+In this example if user leaves `Users page` state, each time `cleanup users` procedure is called.
