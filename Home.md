@@ -44,7 +44,7 @@ hierarchically composed of another states.
 * [[Global events]]
 * [[Initialization]]
 * [[Cleanup]]
-* TBD: [[Reinitialization]]
+* [[Reinitialization]]
 * TBD: [[Handler polymorphism]]
 * TBD: [[Composition and reuse]]
 
