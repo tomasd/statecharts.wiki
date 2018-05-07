@@ -66,7 +66,7 @@ Problem is much easier if we put form state into re-frame db:
 
 Then there's a place where we can clear the form in event handler and component reflects the change.
 
-There are still problems as already stated on [[Initialization]] and [Cleanup] pages.
+There are still problems as already stated on [[Initialization]] and [[Cleanup]] pages.
  
 ## Solution 3: Statecharts
 
