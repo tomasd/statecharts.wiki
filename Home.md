@@ -45,7 +45,7 @@ hierarchically composed of another states.
 * [[Initialization]]
 * [[Cleanup]]
 * [[Reinitialization]]
-* TBD: [[Handler polymorphism]]
+* [[Handler polymorphism]]
 * TBD: [[Composition and reuse]]
 
 # Statecharts library
