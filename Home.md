@@ -50,24 +50,30 @@ hierarchically composed of another states.
 
 # Statecharts library
 
+Features include:
+* Works with immutable structures
+* Seamless integration with `re-frame`
+* All effects are described as datastructures. 
+* `re-frame` effects can be directly used  
+
 ## DSL
-* State
-* Event/Transition
-* Statechart context
+* [State](Statecharts%20library.md#state-definition)
+* [Event/Transition](Statecharts%20library.md#transition-event)
+* [Statechart context](Statecharts%20library.md#statecharts-context)
 
 ## API
-* Path helpers
-* Event processing
-* Re-frame DB/Fx
+* [Path helpers](Statecharts%20library.md#target-path)
+* [Event processing](Statecharts%20library.md#event-processing)
+* [Re-frame DB/Fx](Statecharts%20library.md#re-frame-db-access)
 
 # Examples
-* Simple example
-* Realworld
+* [Simple example](Simple%20example.md)
+* [Realworld](https://github.com/tomasd/realworld-starter-kit) (Still work in progress)
 
 # Cookbook
-* Page machine
-* List machine
-* Form machine
-* Detail machine
-* Url routes, back button
-* Timeout, Schedule event
+* [Page machine](Composition%20and%20reuse.md#page)
+* [List machine](Composition%20and%20reuse.md#list)
+* [Form machine](Composition%20and%20reuse.md#form)
+* [Detail machine](Composition%20and%20reuse.md#detail)
+* Url routes, back button (TODO)
+* Timeout, Schedule event (TODO)
