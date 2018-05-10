@@ -145,7 +145,7 @@ Form factory function call can look like this:
                :year [st/required st/number]}
    :reset     (constantly {:name ""
                            :year "2018"})
-   :on-submit (fn [ctx form-value]
+   :on-submit (fn [ctx form-value errors]
                 (let [{:keys [name year]} form-value]
                   (scr/fx ctx :submit-user {:name name
                                             :year year})))})
@@ -155,5 +155,53 @@ Here we have defined validator (in this case [struct](http://funcool.github.io/s
 and submit handler. We have also `path` parameter which we can use for routing events to the correct instance of the 
 form statechart.
 
+```clojure
+(defn form [{:keys [path validator reset on-submit]}]
+  (let [form-path  path
+        value-path (conj form-path :value)
+        errors-path     (conj form-path :errors)
+        ]
+    (-> {:enter       [(fn [ctx event]
+                         (scr/assoc-db-in ctx value-path (reset ctx event)))]
+         :exit        [(scr/ctx-dissoc-db-in form-path)]
+         :transitions (-> [{:event     :form/set-value
+                            :condition (fn [ctx [_ path]]
+                                         (= path form-path))
+                            :execute   [(fn [ctx [_ _ field-path value]]
+                                          (let [ctx        (scr/assoc-db-in ctx (into value-path field-path) value)
+                                                form-value (scr/get-db-in ctx value-path)
+                                                [errors _] (st/validate form-value validator)]
+                                            (-> ctx
+                                                (scr/assoc-db-in errors-path errors))))]}
+                           {:event     :form/submit
+                            :condition (fn [ctx [_ path]]
+                                         (= path form-path))
+                            :execute   [(fn [ctx _]
+                                          (on-submit ctx (scr/get-db-in ctx value-path)))]}])})))
+```
 
+For simplicity there's only `:form/set-value` event for changing form, but it's easily extensible for different actions.
+`:form/set-value` changes form value and validates it. Both values are then written to appropriate paths.
 
+If user submits form with `:form/submit` `on-submit` handler can be called with current form value and errors to decide 
+what to do next.
+
+It's also useful to have subscriptions for the form:
+
+```clojure
+(re-frame/reg-sub
+  :form/field-value
+  (fn [db [_ form-path field-path]]
+    (get-in db (-> form-path
+                   (conj :value)
+                   field-path))))
+
+(re-frame/reg-sub
+  :form/field-errors
+  (fn [db [_ form-path field-path]]
+    (get-in db (-> form-path
+                   (conj :errors)
+                   field-path))))
+```
+
+This is simple but powerful pattern which can be reused all over the application.
