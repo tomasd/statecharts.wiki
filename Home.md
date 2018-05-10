@@ -57,23 +57,23 @@ Features include:
 * `re-frame` effects can be directly used  
 
 ## DSL
-* [State](Statecharts%20library.md#state-definition)
-* [Event/Transition](Statecharts%20library.md#transition-event)
-* [Statechart context](Statecharts%20library.md#statecharts-context)
+* [State](Statecharts%20library#state-definition)
+* [Event/Transition](Statecharts%20library#transition-event)
+* [Statechart context](Statecharts%20library#statecharts-context)
 
 ## API
-* [Path helpers](Statecharts%20library.md#target-path)
-* [Event processing](Statecharts%20library.md#event-processing)
-* [Re-frame DB/Fx](Statecharts%20library.md#re-frame-db-access)
+* [Path helpers](Statecharts%20library#target-path)
+* [Event processing](Statecharts%20library#event-processing)
+* [Re-frame DB/Fx](Statecharts%20library#re-frame-db-access)
 
 # Examples
-* [Simple example](Simple%20example.md)
+* [Simple example](Simple%20example)
 * [Realworld](https://github.com/tomasd/realworld-starter-kit) (Still work in progress)
 
 # Cookbook
-* [Page machine](Composition%20and%20reuse.md#page)
-* [List machine](Composition%20and%20reuse.md#list)
-* [Form machine](Composition%20and%20reuse.md#form)
-* [Detail machine](Composition%20and%20reuse.md#detail)
+* [Page machine](Composition%20and%20reuse#page)
+* [List machine](Composition%20and%20reuse#list)
+* [Form machine](Composition%20and%20reuse#form)
+* [Detail machine](Composition%20and%20reuse#detail)
 * Url routes, back button (TODO)
 * Timeout, Schedule event (TODO)
