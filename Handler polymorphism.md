@@ -39,4 +39,23 @@ will show user selected on list page.
  
  ## Solution 1: Event handler
  
+ You can either have 2 different events and parameterize menu component or have 1 event and parameterize event handler 
+ within re-frame DB.
+ 
  ## Solution 2: Statecharts
+ 
+ In statechart you can shadow transition from the parent state by having the same state exit set. Let's look at diagram:
+ 
+ ![Statechart polymorphism](problems/polymorphism_statechart.png)
+ 
+ There are 2 `goto users` transitions. First is global and second one is used only if user is on the detail page. 
+ 
+ Users page page has 1 transient state for reseting the filter and 2 modes:
+ 
+ * list
+ * detail
+ 
+ List displays list of users (users are loaded by AJAX call with current filter on `enter` phase). 
+ 
+ Detail displays current user. This state shadows `goto users` transition. It goes straight to the list mode state and
+ avoids reseting of the filter and paging.
