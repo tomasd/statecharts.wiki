@@ -8,7 +8,7 @@ states. It's hard to tell when event can be triggered by only seeying event hand
 Let's use clojure(script) modules to group functionality instead of having all handlers in one ```events.cljs``` module. 
 The problem is not solved, but by having much smaller modules, you can easier reason about them.
 
-![Split global handlers](split_module.png)
+![Split global handlers](problems/split_module.png)
 
 You can still trigger any event in any application state.
 
@@ -17,7 +17,7 @@ You can still trigger any event in any application state.
 Move event handlers as transitions into statecharts. Application can be only in one distinct defined state. This state can consist
 of several hierarchical or parallel substates.
 
-![Public and private pages](public_private_pages.png)
+![Public and private pages](problems/public_private_pages.png)
 
 In statechart above, you can see that application consists of 2 parallel states (application is in the same time in both states):
 
