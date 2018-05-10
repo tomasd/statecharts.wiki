@@ -15,6 +15,9 @@ Screen have a unique URL so by reloading the page user sees the same page again.
 Page pattern is compound state with state for each screen. It has transition for each screen. 
 
 We can start with this example consisting of 3 pages:
+
+![Page pattern](problems/patterns_page.png)
+
 ```clojure
 (require '[statecharts.re-frame :as scr])
 
@@ -76,6 +79,8 @@ But we can easily parameterize it and possibly reuse in different places:
 Detail pattern displays data about some entity. On entering the state data is loaded by AJAX call, on leave they are 
 cleaned-up:
 
+![Detail pattern](problems/patterns_detail.png)
+
 ```clojure
 {:type   :xor
  :exit   [(scr/ctx-dissoc-db-in [:user-page])]
@@ -97,6 +102,9 @@ event is triggered which will transition into `:loaded` state.
 
 List pattern manages dataset. Dataset is paged (or you can use infinite scroll) and filtered. It can be combined with 
 detail pattern.
+
+![List pattern](problems/patterns_list.png)
+
 
 ```clojure
 {:type   :xor
