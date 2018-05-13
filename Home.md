@@ -39,6 +39,8 @@ hierarchically composed of another states.
 
 ![CD player](cd_player.png)
 
+Further description can be found on [[Statecharts]] page.
+
 # Problems with Re-frame/Redux/Vuex
 
 * [[Global events]]

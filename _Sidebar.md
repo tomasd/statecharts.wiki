@@ -1,5 +1,7 @@
 [[Home]]
 
+[[Statecharts]]
+
 Problems
 
 * [[Global events]]
